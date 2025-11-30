@@ -1,0 +1,55 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form" xmlns:c="/lib/credentials">
+    
+    <f:entry title="Project Name" field="projectName">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Project Version" field="projectVersion">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Black Duck Credential" field="credentialsId" description="Select a Secret Text credential that stores the Black Duck API token">
+        <c:select />
+    </f:entry>
+
+    <f:entry title="Build Directory" field="buildDirectory" description="Directory passed to blackduck-c-cpp with -d/--build_dir">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Build Command" field="buildCommand" description="Optional command executed via -bc/--build_cmd">
+        <f:textbox />
+    </f:entry>
+    
+    <f:entry title="Code Location Name" field="codeLocationName">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Config File Path" field="configFilePath" description="Path passed to -c/--config if provided">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Output Directory" field="outputDirectory" description="Overrides -od/--output_dir if needed">
+        <f:textbox />
+    </f:entry>
+
+    <f:entry title="Additional Arguments" field="additionalArguments" description="Supply extra flags exactly as they should appear on the CLI">
+        <f:textarea rows="4" />
+    </f:entry>
+
+    <f:entry field="skipBuild">
+        <f:checkbox title="Skip build (reuse captured compilation)" />
+    </f:entry>
+
+    <f:entry field="verbose">
+        <f:checkbox title="Enable verbose logging" />
+    </f:entry>
+
+    <f:entry field="insecureSsl">
+        <f:checkbox title="Trust self-signed certificates (-i/--insecure)" />
+    </f:entry>
+
+    <f:entry field="offlineMode">
+        <f:checkbox title="Run in offline mode (-off/--offline)" />
+    </f:entry>
+</j:jelly>

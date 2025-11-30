@@ -1,0 +1,25 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+    <!--
+      '시스템 설정' 페이지에 새로운 섹션을 정의합니다.
+      title은 GlobalConfig.java의 getDisplayName() 메소드와 일치해야 합니다.
+    -->
+    <f:section title="${%Black Duck C/C++}">
+
+        <!--
+          Black Duck 서버 URL을 입력받는 텍스트 박스.
+          'field' 속성의 값은 GlobalConfig.java의 필드 이름과 일치해야 합니다.
+        -->
+        <f:entry title="${%Black Duck Server URL}" field="blackduckUrl">
+            <f:textbox />
+        </f:entry>
+
+        <!--
+          blackduck-c-cpp 실행 파일의 경로를 입력받는 텍스트 박스.
+        -->
+        <f:entry title="${%blackduck-c-cpp Executable Path}" field="executablePath">
+            <f:textbox />
+        </f:entry>
+
+    </f:section>
+</j:jelly>
